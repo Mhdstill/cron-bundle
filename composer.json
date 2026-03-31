@@ -1,0 +1,61 @@
+{
+    "name": "cron/cron-bundle",
+    "version": "3.1.99",
+    "type": "symfony-bundle",
+    "description": "Symfony cron",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Dries De Peuter",
+            "email": "dries@nousefreak.be"
+        }
+    ],
+    "require": {
+        "php": ">=8.4",
+        "ext-pcntl": "*",
+        "ext-posix": "*",
+        "cron/cron": "^1.0.1",
+        "doctrine/collections": "*",
+        "doctrine/dbal": "*",
+        "doctrine/orm": "^2.14|^3.0",
+        "doctrine/persistence": "*",
+        "symfony/config": "^5.4|^6.4|^7.0|^8.0",
+        "symfony/console": "^5.4|^6.4|^7.0|^8.0",
+        "symfony/dependency-injection": "^5.4|^6.4|^7.0|^8.0",
+        "symfony/http-kernel": "^5.4|^6.4|^7.0|^8.0",
+        "symfony/process": "^5.4|^6.4|^7.0|^8.0"
+    },
+    "autoload": {
+        "psr-4" : {
+            "Cron\\CronBundle\\" : ""
+        },
+        "exclude-from-classmap": [
+            "/Tests/"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": { "Cron\\CronBundle\\Tests\\": "Tests/" }
+    },
+    "scripts": {
+        "patch-cron-cron-php84": "@php scripts/apply-cron-cron-php84-patch.php",
+        "post-install-cmd": [
+            "@patch-cron-cron-php84"
+        ],
+        "post-update-cmd": [
+            "@patch-cron-cron-php84"
+        ]
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-master": "2.0-dev"
+        }
+    },
+    "require-dev": {
+        "doctrine/doctrine-bundle": "^2.13|^3.0",
+        "monolog/monolog": "*",
+        "phpunit/phpunit": "^11.3",
+        "symfony/security-csrf": "^5.4|^6.4|^7.0|^8.0",
+        "symfony/translation": "^5.4|^6.4|^7.0|^8.0",
+        "symfony/yaml": "^5.4|^6.4|^7.0|^8.0"
+    }
+}
