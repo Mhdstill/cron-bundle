@@ -12,8 +12,6 @@ class ShellJobWrapper extends ShellJob
 
     public function setCommand($command, $cwd = null, ?array $env = null, $input = null, $timeout = 60, array $options = [])
     {
-        $commandArray = explode(' ', $command);
-
-        $this->process = new Process($commandArray);
+        $this->process = Process::fromShellCommandline((string) $command, $cwd, $env, $input, $timeout);
     }
 }
